@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard | Verified Student Portfolio System</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="brand">Student Dashboard</div>
+      <nav class="actions" aria-label="Primary">
+        <a class="btn" href="/html/index.html">Home</a>
+        <button id="logoutBtn" class="btn danger" type="button">Logout</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2 id="welcome">Welcome</h2>
+        <p class="notice">Add your work. Faculty will verify it. Verified items become visible to employers.</p>
+      </section>
+
+      <section class="grid" aria-label="Student dashboard grid">
+        <article class="panel col-6">
+          <h3>Add Project</h3>
+          <form id="projectForm">
+            <label for="pTitle">Title</label>
+            <input id="pTitle" name="title" type="text" required />
+            <label for="pDesc">Description</label>
+            <textarea id="pDesc" name="description" required></textarea>
+            <button class="btn primary" type="submit">Submit project</button>
+            <div id="projectMsg" class="notice" role="status" aria-live="polite"></div>
+          </form>
+        </article>
+
+        <article class="panel col-6">
+          <h3>Add Certification</h3>
+          <form id="certForm" enctype="multipart/form-data">
+            <label for="cName">Certificate name</label>
+            <input id="cName" name="name" type="text" required />
+            <label for="cIssuer">Issuer</label>
+            <input id="cIssuer" name="issuer" type="text" required />
+            <label for="cFile">Upload file</label>
+            <input id="cFile" name="file" type="file" required />
+            <button class="btn primary" type="submit">Upload certification</button>
+            <div id="certMsg" class="notice" role="status" aria-live="polite"></div>
+          </form>
+        </article>
+
+        <article class="panel col-4">
+          <h3>Add Skill</h3>
+          <form id="skillForm">
+            <label for="sName">Skill name</label>
+            <input id="sName" name="name" type="text" required />
+            <label for="sLevel">Level</label>
+            <select id="sLevel" name="level" required>
+              <option value="beginner">beginner</option>
+              <option value="intermediate">intermediate</option>
+              <option value="advanced">advanced</option>
+            </select>
+            <button class="btn primary" type="submit">Add skill</button>
+            <div id="skillMsg" class="notice" role="status" aria-live="polite"></div>
+          </form>
+        </article>
+
+        <article class="panel col-8">
+          <h3>Your Verification Status</h3>
+          <div class="grid" style="margin-top: 10px">
+            <div class="col-4">
+              <h4>Projects</h4>
+              <div id="projectList" class="list"></div>
+            </div>
+            <div class="col-4">
+              <h4>Certifications</h4>
+              <div id="certList" class="list"></div>
+            </div>
+            <div class="col-4">
+              <h4>Skills</h4>
+              <div id="skillList" class="list"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="/js/studentDashboard.js"></script>
+  </body>
+</html>
+

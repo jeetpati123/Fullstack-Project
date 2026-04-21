@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Verified Student Portfolio System</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="brand"><a href="/html/index.html">Verified Student Portfolio System</a></div>
+      <nav class="actions" aria-label="Primary">
+        <a class="btn" href="/html/login.html">Login</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="panel" aria-label="Register form">
+        <h2>Register</h2>
+        <p class="notice">Choose a role: student, faculty, or employer.</p>
+
+        <form id="registerForm">
+          <div class="row">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" required minlength="2" />
+            </div>
+            <div>
+              <label for="role">Role</label>
+              <select id="role" name="role" required>
+                <option value="student">student</option>
+                <option value="faculty">faculty</option>
+                <option value="employer">employer</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+            <div>
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" required minlength="6" />
+            </div>
+          </div>
+
+          <button class="btn primary" type="submit">Create account</button>
+          <div id="msg" class="notice" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>
+

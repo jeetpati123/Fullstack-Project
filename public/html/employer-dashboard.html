@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employer Dashboard | Verified Student Portfolio System</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="brand">Employer Dashboard</div>
+      <nav class="actions" aria-label="Primary">
+        <a class="btn" href="/html/index.html">Home</a>
+        <button id="logoutBtn" class="btn danger" type="button">Logout</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2 id="welcome">Welcome</h2>
+        <p class="notice">Browse verified student profiles. Use search to filter quickly.</p>
+        <div class="row" style="margin-top: 10px">
+          <div>
+            <label for="search">Search students</label>
+            <input id="search" type="text" placeholder="Type name or email..." />
+          </div>
+          <div style="flex: 0.35">
+            <label for="sort">Sort</label>
+            <select id="sort">
+              <option value="newest">Newest</option>
+              <option value="az">A → Z</option>
+              <option value="za">Z → A</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Employer dashboard grid">
+        <article class="panel col-6">
+          <h3>Students</h3>
+          <div id="studentList" class="list"></div>
+        </article>
+        <article class="panel col-6">
+          <h3>Verified Profile</h3>
+          <div id="profile" class="notice">Select a student to view verified projects, certifications, and skills.</div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="/js/employerDashboard.js"></script>
+  </body>
+</html>
+

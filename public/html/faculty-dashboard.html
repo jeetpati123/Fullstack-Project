@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faculty Dashboard | Verified Student Portfolio System</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="brand">Faculty Dashboard</div>
+      <nav class="actions" aria-label="Primary">
+        <a class="btn" href="/html/index.html">Home</a>
+        <button id="logoutBtn" class="btn danger" type="button">Logout</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2 id="welcome">Welcome</h2>
+        <p class="notice">Review pending student submissions and approve/reject them.</p>
+        <div id="msg" class="notice" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="grid" aria-label="Faculty dashboard grid">
+        <article class="panel col-4">
+          <h3>Pending Projects</h3>
+          <div id="pendingProjects" class="list"></div>
+        </article>
+        <article class="panel col-4">
+          <h3>Pending Certifications</h3>
+          <div id="pendingCerts" class="list"></div>
+        </article>
+        <article class="panel col-4">
+          <h3>Pending Skills</h3>
+          <div id="pendingSkills" class="list"></div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="/js/facultyDashboard.js"></script>
+  </body>
+</html>
+
