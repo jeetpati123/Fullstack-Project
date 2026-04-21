@@ -1,3 +1,4 @@
+
 # Verified Student Portfolio System
 
 A complete beginner-friendly full-stack web app built **without any frontend framework**:
@@ -114,4 +115,5 @@ Create **three accounts** from the Register page:
 - **Network tab**: inspect requests to `/api/*` and see JWT headers
 - **Console**: view TypeScript-compiled JS runtime errors
 - **Application/Storage**: see `localStorage` key `vsps_auth` storing token + user
+
 
