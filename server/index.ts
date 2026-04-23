@@ -9,6 +9,7 @@ import { projectRoutes } from "./routes/projectRoutes";
 import { certificationRoutes } from "./routes/certificationRoutes";
 import { skillRoutes } from "./routes/skillRoutes";
 import { employerRoutes } from "./routes/employerRoutes";
+import { userRoutes } from "./routes/userRoutes";
 
 async function main() {
   await connectDb(env.mongoUri);
@@ -33,6 +34,7 @@ async function main() {
   app.use("/api/certifications", certificationRoutes);
   app.use("/api/skills", skillRoutes);
   app.use("/api/employer", employerRoutes);
+  app.use("/api/users", userRoutes);
 
   app.use((_req, res) => res.status(404).json({ message: "Not found" }));
 

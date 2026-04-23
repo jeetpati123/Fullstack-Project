@@ -41,6 +41,7 @@ const renderCerts = (items) => {
         <p>Issuer: ${escapeHtml(c.issuer)}</p>
         <div class="meta">
           ${statusPill(c.status)}
+          <span class="pill">${new Date(c.createdAt).toLocaleString()}</span>
           <a class="pill" href="${escapeHtml(c.fileUrl)}" target="_blank" rel="noreferrer">View file</a>
         </div>
       </div>`)
@@ -58,6 +59,7 @@ const renderSkills = (items) => {
             <div class="meta">
               <span class="pill">${escapeHtml(s.level)}</span>
               ${pill}
+              <span class="pill">${new Date(s.createdAt).toLocaleString()}</span>
             </div>
           </div>`;
         })
@@ -68,6 +70,13 @@ const showMsg = (el, message, kind = "success") => {
     el.classList.remove("error", "success");
     el.classList.add(kind);
     setText(el, message);
+};
+const setFacultyOptions = (selects, faculty) => {
+    const options = `<option value="">Select faculty</option>` +
+        faculty
+            .map((f) => `<option value="${escapeHtml(f._id)}">${escapeHtml(f.name)} (${escapeHtml(f.email)})</option>`)
+            .join("");
+    selects.forEach((s) => (s.innerHTML = options));
 };
 const loadAll = async () => {
     const [projectsRes, certRes, skillRes] = await Promise.all([
@@ -91,18 +100,28 @@ const init = () => {
     const projectForm = $("#projectForm");
     const certForm = $("#certForm");
     const skillForm = $("#skillForm");
+    const pFaculty = $("#pFaculty");
+    const cFaculty = $("#cFaculty");
+    const sFaculty = $("#sFaculty");
     const projectMsg = $("#projectMsg");
     const certMsg = $("#certMsg");
     const skillMsg = $("#skillMsg");
+    const loadFaculty = async () => {
+        const res = await apiFetch("/users/faculty");
+        setFacultyOptions([pFaculty, cFaculty, sFaculty], res.faculty);
+    };
     projectForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const fd = new FormData(projectForm);
         const title = String(fd.get("title") ?? "").trim();
         const description = String(fd.get("description") ?? "").trim();
+        const facultyId = String(fd.get("facultyId") ?? "").trim();
         if (!title || !description)
             return showMsg(projectMsg, "Title and description are required.", "error");
+        if (!facultyId)
+            return showMsg(projectMsg, "Please select a faculty.", "error");
         try {
-            await apiFetch("/projects", { method: "POST", json: { title, description } });
+            await apiFetch("/projects", { method: "POST", json: { title, description, facultyId } });
             projectForm.reset();
             showMsg(projectMsg, "Project submitted (pending verification).", "success");
             await loadAll();
@@ -120,10 +139,13 @@ const init = () => {
         const fd = new FormData(certForm);
         const name = String(fd.get("name") ?? "").trim();
         const issuer = String(fd.get("issuer") ?? "").trim();
+        const facultyId = String(fd.get("facultyId") ?? "").trim();
         const file = fd.get("file");
         if (!name || !issuer || !(file instanceof File) || file.size === 0) {
             return showMsg(certMsg, "Name, issuer, and file are required.", "error");
         }
+        if (!facultyId)
+            return showMsg(certMsg, "Please select a faculty.", "error");
         try {
             const res = await fetch("http://localhost:5000/api/certifications", {
                 method: "POST",
@@ -146,10 +168,13 @@ const init = () => {
         const fd = new FormData(skillForm);
         const name = String(fd.get("name") ?? "").trim();
         const level = String(fd.get("level") ?? "").trim();
+        const facultyId = String(fd.get("facultyId") ?? "").trim();
         if (!name || !level)
             return showMsg(skillMsg, "Name and level are required.", "error");
+        if (!facultyId)
+            return showMsg(skillMsg, "Please select a faculty.", "error");
         try {
-            await apiFetch("/skills", { method: "POST", json: { name, level } });
+            await apiFetch("/skills", { method: "POST", json: { name, level, facultyId } });
             skillForm.reset();
             showMsg(skillMsg, "Skill added (pending verification).", "success");
             await loadAll();
@@ -158,6 +183,6 @@ const init = () => {
             showMsg(skillMsg, err instanceof Error ? err.message : "Failed to add skill", "error");
         }
     });
-    loadAll().catch((err) => showMsg(projectMsg, err instanceof Error ? err.message : "Failed to load data", "error"));
+    Promise.all([loadFaculty(), loadAll()]).catch((err) => showMsg(projectMsg, err instanceof Error ? err.message : "Failed to load data", "error"));
 };
 init();

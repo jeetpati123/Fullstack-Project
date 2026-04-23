@@ -114,7 +114,10 @@ const init = () => {
                 await apiFetch(`/certifications/verify/${id}`, { method: "PUT", json: { status: action === "approve" ? "approved" : "rejected" } });
             }
             else {
-                await apiFetch(`/skills/verify/${id}`, { method: "PUT", json: { verified: action === "approve" } });
+                await apiFetch(`/skills/verify/${id}`, {
+                    method: "PUT",
+                    json: action === "approve" ? { verified: true } : { rejected: true }
+                });
             }
             setMsg("Updated successfully.", "success");
             await load();

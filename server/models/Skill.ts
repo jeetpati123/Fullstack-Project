@@ -5,7 +5,9 @@ const skillSchema = new mongoose.Schema(
     name: { type: String, required: true, trim: true },
     level: { type: String, required: true, trim: true }, 
     verified: { type: Boolean, default: false },
-    studentId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true }
+    rejected: { type: Boolean, default: false },
+    studentId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    facultyId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true }
   },
   { timestamps: true }
 );
